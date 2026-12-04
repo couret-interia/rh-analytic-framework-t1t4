@@ -4,7 +4,9 @@
 \ProcessOptions\relax
 \LoadClass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
+\RequirePackage{lmodern}
 \usepackage[utf8]{inputenc}
+\DeclareUnicodeCharacter{2032}{\ensuremath{\prime}}
 \RequirePackage{microtype}
 \RequirePackage{csquotes}
 \RequirePackage{amsmath,amsthm,amssymb,mathtools,amsfonts}
