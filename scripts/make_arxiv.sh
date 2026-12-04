@@ -5,6 +5,14 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 python3 scripts/status_manifest.py --check
 mkdir -p dist
+# Stable default tied to the source revision; callers may supply a release epoch.
+SOURCE_DATE_EPOCH="${SOURCE_DATE_EPOCH:-$(git log -1 --format=%ct)}"
+export SOURCE_DATE_EPOCH
+case "$SOURCE_DATE_EPOCH" in
+  ''|*[!0-9]*) echo "SOURCE_DATE_EPOCH must be an unsigned integer" >&2; exit 2 ;;
+esac
+export LC_ALL=C
+
 FILES=(
   # Historical inputs, inseparable from their withdrawal notice
   "retraction_notice.tex"
@@ -52,7 +60,7 @@ fi
 
   {
     echo "MANIFEST (sha256) — historical payload, RETRACTED AS PROOF"
-    date -u +"generated_at: %Y-%m-%dT%H:%M:%SZ"
+    date -u -d "@$SOURCE_DATE_EPOCH" +"generated_at: %Y-%m-%dT%H:%M:%SZ"
     echo
     find . -type f ! -name MANIFEST_SHA256.txt -print0 \
       | sort -z \
@@ -64,6 +72,8 @@ fi
 # Sanity echo
 echo "arXiv payload:"
 find "$archive_tmp" -maxdepth 2 -type f -print
-tar -czf "$OUT" -C "$archive_tmp" .
+tar --sort=name --format=gnu --mtime="@$SOURCE_DATE_EPOCH" \
+  --owner=0 --group=0 --numeric-owner --mode='u+rwX,go+rX,go-w' \
+  -cf - -C "$archive_tmp" . | gzip -n > "$OUT"
 sha256sum "$OUT" > "${OUT}.sha256"
 echo "arXiv package -> $OUT + ${OUT}.sha256"
