@@ -84,15 +84,3 @@ if a programme-wide canonical repository is later selected.
 ## Archive coverage added after PR #2
 
 The register now also records the separate F-001 empirical withdrawal.
-
-## Historical release notice
-
-Use the opening text of the generated Zenodo description in the public DOI
-record and the GitHub release notes. The notice identifies the 13 October
-2026 withdrawal, links to the erratum and labels the existing downloads as
-historical material. The published files and their original checksums record
-the earlier release.
-
-The current arXiv tarball can be reproduced with `make arxiv`.
-The checkout's commit timestamp supplies the archive date. Set
-`SOURCE_DATE_EPOCH` explicitly when reproducing an archive built with an overridden date.
