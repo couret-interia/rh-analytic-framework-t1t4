@@ -158,7 +158,7 @@
     },
     {
       "path": "scripts/make_arxiv.sh",
-      "sha256": "43e47cbdfc9dac10c989453b6220c1c591985bb08912facfb804520c97c88387"
+      "sha256": "599ef7018049e7fad9a4243defc15a0e38367fbf4ff27415c75061349230b77f"
     },
     {
       "path": "src/main.tex",

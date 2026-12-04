@@ -1,0 +1,4 @@
+{
+  // Pinned evidence is preserved byte for byte and verified by status_manifest.py.
+  "ignores": ["governance/evidence/**"]
+}
