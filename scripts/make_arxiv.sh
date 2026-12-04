@@ -37,33 +37,51 @@ elif [ -f "README.md" ]; then
   cp "README.md" "$archive_tmp/README.md"
 fi
 
-# --- Build SHA256 manifest inside the historical payload --------------------
-(
-  cd "$archive_tmp" || exit 1
+# SOURCE_DATE_EPOCH can override the checkout's commit timestamp.
+archive_epoch="${SOURCE_DATE_EPOCH:-$(git log -1 --format=%ct)}"
+python3 - "$archive_tmp" "$OUT" "$archive_epoch" <<'PYTHON'
+import datetime
+import gzip
+import hashlib
+from pathlib import Path
+import sys
+import tarfile
+from tempfile import NamedTemporaryFile
 
-  if command -v sha256sum >/dev/null 2>&1; then
-    SHA256='sha256sum'
-  elif command -v shasum >/dev/null 2>&1; then
-    SHA256='shasum -a 256'
-  else
-    echo "ERROR: no sha256 tool found (sha256sum or shasum)." >&2
-    exit 2
-  fi
+stage, output = map(Path, sys.argv[1:3])
+epoch = int(sys.argv[3])
+timestamp = datetime.datetime.fromtimestamp(epoch, datetime.timezone.utc)
+files = sorted(p.relative_to(stage) for p in stage.rglob("*") if p.is_file())
+manifest = Path("MANIFEST_SHA256.txt")
+lines = [
+    "MANIFEST (sha256) — historical payload, RETRACTED AS PROOF",
+    f"generated_at: {timestamp:%Y-%m-%dT%H:%M:%SZ}",
+    "",
+]
+for rel in files:
+    digest = hashlib.sha256((stage / rel).read_bytes()).hexdigest()
+    lines.append(f"{digest}  ./{rel.as_posix()}")
+(stage / manifest).write_bytes(("\n".join(lines) + "\n").encode("utf-8"))
 
-  {
-    echo "MANIFEST (sha256) — historical payload, RETRACTED AS PROOF"
-    date -u +"generated_at: %Y-%m-%dT%H:%M:%SZ"
-    echo
-    find . -type f ! -name MANIFEST_SHA256.txt -print0 \
-      | sort -z \
-      | xargs -0 $SHA256
-  } > MANIFEST_SHA256.txt
-)
-# ------------------------------------------------------------------------------
+with NamedTemporaryFile(dir=output.parent, delete=False) as raw:
+    temporary = Path(raw.name)
+    try:
+        with gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=epoch) as compressed:
+            with tarfile.open(fileobj=compressed, mode="w") as archive:
+                for rel in sorted([*files, manifest]):
+                    source = stage / rel
+                    info = tarfile.TarInfo(f"./{rel.as_posix()}")
+                    info.size = source.stat().st_size
+                    info.mode = 0o644
+                    info.mtime = epoch
+                    with source.open("rb") as stream:
+                        archive.addfile(info, stream)
+        raw.close()
+        temporary.replace(output)
+    finally:
+        temporary.unlink(missing_ok=True)
 
-# Sanity echo
-echo "arXiv payload:"
-find "$archive_tmp" -maxdepth 2 -type f -print
-tar -czf "$OUT" -C "$archive_tmp" .
-sha256sum "$OUT" > "${OUT}.sha256"
+digest = hashlib.sha256(output.read_bytes()).hexdigest()
+Path(str(output) + ".sha256").write_text(f"{digest}  {output}\n", encoding="utf-8")
+PYTHON
 echo "arXiv package -> $OUT + ${OUT}.sha256"
