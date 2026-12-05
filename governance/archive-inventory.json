@@ -198,7 +198,7 @@
     },
     {
       "path": ".github/workflows/latex.yml",
-      "sha256": "af66350ce6b1ef0b1082e1a35b40895c20cc0319e913cc83320b1c5cba630c50"
+      "sha256": "cf788088ca4828925ff7a8db3820de34bd0db1e31011e599af53f76339f15817"
     },
     {
       "path": ".github/workflows/build-and-package.yml",

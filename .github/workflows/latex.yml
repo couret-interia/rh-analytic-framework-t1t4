@@ -32,6 +32,8 @@ jobs:
             latexmk biber poppler-utils
       - name: Build audit λ(Couret) FR/EN
         run: make all-audit
+      - name: Verify the withdrawal notice on the audit PDFs
+        run: python3 scripts/check_pdf_notices.py audits/audit_lambda_couret{_FR,_EN,_light_FR,_light_EN}.pdf
       - name: Upload audit PDFs + manifest
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
@@ -41,10 +43,6 @@ jobs:
             audits/audit_lambda_couret_EN.pdf
             audits/audit_lambda_couret_light_FR.pdf
             audits/audit_lambda_couret_light_EN.pdf
-            audits/audit_lambda_couret_glc_graph_standalone_FR.pdf
-            audits/audit_lambda_couret_glc_graph_standalone_EN.png
-            audits/audit_lambda_couret_glc_graph_dark_FR.pdf
-            audits/audit_lambda_couret_glc_graph_dark_EN.png
             audits/audit_lambda_couret_glc_graph_standalone_FR.pdf
             audits/audit_lambda_couret_glc_graph_standalone_EN.png
             audits/audit_lambda_couret_glc_graph_dark_FR.pdf
@@ -65,6 +63,13 @@ jobs:
         run: make all-demo
       - name: Build all graphe_dependances (pdf & png)
         run: make all-graph
+      - name: Verify the withdrawal notice on the compiled publications
+        run: |
+          python3 scripts/check_pdf_notices.py \
+            src/main_journal{,_FR}.pdf \
+            docs/demo_T1p_T4{,_beamer}_{FR,EN}.pdf \
+            docs/demonstration_finale_RH_{FR,EN}.pdf \
+            docs/guide_interdisciplinaire{,_beamer}.pdf
       - name: Upload all docs guide & demos (FR & EN) + graphes
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
