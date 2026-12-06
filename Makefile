@@ -33,7 +33,8 @@ AUDIT_MANIFEST := $(AUDITS_DIR)/MANIFEST_SHA256.txt
 .PHONY: pdf watch help
 
 all: all-graph all-pdf
-build: all clean arxiv
+build: all arxiv
+	@$(MAKE) clean
 all-zip: zip-pdf zip-final-bundle
 all-pdf: arxiv-pdf journal-pdf journal-pdf-fr all-audit guide-pdf guide-beamer all-demo
 all-demo: demo-rh-fr demo-rh-en demo-fr-pdf demo-beamer-fr demo-en-pdf demo-beamer-en
@@ -143,26 +144,17 @@ arxiv-pdf:
 	@$(LATEXMK) $(LATEXMK_FLAGS) -outdir=./ ./main_arxiv.tex
 	@echo "✅ arxiv -> ./main_arxiv.pdf"
 
-journal-pdf: dep-graph-pdf
-	@sed -i 's/\\interiabantrue/\\interiabanfalse/' proofarticle.cls
-	@$(LATEXMK) $(LATEXMK_FLAGS) -outdir=$(SRC_DIR) $(SRC_DIR)/main_journal.tex
-	@echo "✅ journal -> src/main_journal.pdf"
+journal-pdf journal-pdf-banner: JOURNAL = main_journal
+journal-pdf-fr journal-pdf-fr-banner: JOURNAL = main_journal_FR
+journal-pdf-banner: BANNER_OPTION = -usepretex='\PassOptionsToClass{banner-en}{proofarticle}'
+journal-pdf-fr-banner: BANNER_OPTION = -usepretex='\PassOptionsToClass{banner-fr}{proofarticle}'
 
-journal-pdf-fr: dep-graph-pdf
-	@sed -i 's/\\interiabantrue/\\interiabanfalse/' proofarticle.cls
-	@$(LATEXMK) $(LATEXMK_FLAGS) -outdir=$(SRC_DIR) $(SRC_DIR)/main_journal_FR.tex
-	@echo "✅ journal (FR) -> src/main_journal_FR.pdf"
-
-# InterIA banner version (blue-white)
-journal-pdf-banner: dep-graph-pdf
-	@sed -i 's/\\interiabanfalse/\\interiabantrue/' proofarticle.cls
-	@$(LATEXMK) $(LATEXMK_FLAGS) -outdir=$(SRC_DIR) $(SRC_DIR)/main_journal_FR.tex
-	@echo "🎨 journal + bandeau InterIA -> src/main_journal.pdf"
-
-journal-pdf-fr-banner: dep-graph-pdf
-	@sed -i 's/\\interiabanfalse/\\interiabantrue/' proofarticle.cls
-	@$(LATEXMK) $(LATEXMK_FLAGS) -outdir=$(SRC_DIR) $(SRC_DIR)/main_journal_FR.tex
-	@echo "🎨 journal (FR + bandeau InterIA) -> src/main_journal_FR.pdf"
+journal-pdf journal-pdf-fr journal-pdf-banner journal-pdf-fr-banner: dep-graph-pdf
+	@set -eu; build_dir=$$(mktemp -d "$(SRC_DIR)/journal-build.XXXXXX"); \
+	  trap 'rm -rf "$$build_dir"' EXIT; \
+	  $(LATEXMK) $(LATEXMK_FLAGS) $(BANNER_OPTION) -outdir="$$build_dir" "$(SRC_DIR)/$(JOURNAL).tex"; \
+	  mv "$$build_dir/$(JOURNAL).pdf" "$(SRC_DIR)/$(JOURNAL).pdf"
+	@echo "✅ $@ -> $(SRC_DIR)/$(JOURNAL).pdf"
 
 journal-biblatex: dep-graph-pdf
 	@$(LATEXMK) $(LATEXMK_FLAGS) -outdir=$(SRC_DIR) \
