@@ -1,5 +1,14 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{proofarticle}[2026/02/27 v1.0 journal-ready proof class]
+\newif\ifinteriaban
+\newcommand{\interiaBannerTitle}{Cadre Analytique Modulaire}
+\newcommand{\interiaBannerLanguage}{FR}
+\DeclareOption{banner-fr}{\interiabantrue}
+\DeclareOption{banner-en}{%
+  \interiabantrue
+  \renewcommand{\interiaBannerTitle}{Modular Analytic Framework}%
+  \renewcommand{\interiaBannerLanguage}{EN}%
+}
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{article}}
 \ProcessOptions\relax
 \LoadClass[11pt,a4paper]{article}
@@ -44,22 +53,20 @@
 \renewcommand{\qedsymbol}{$\blacksquare$}
 
 % ==========================================
-% === InterIA Banner (switchable, FR) ===
+% === InterIA Banner (optional, EN/FR) ===
 % ==========================================
 \RequirePackage{tikz}
-\newif\ifinteriaban
-\interiabanfalse       % Default: no banner (neutral academic)
 
 \newcommand{\interiaBanner}{
   \begin{tikzpicture}[remember picture, overlay]
     \fill[left color=blue!45!black, right color=white, opacity=0.92]
       (current page.north west) rectangle ([yshift=-2.1cm]current page.north east);
-    \node[anchor=north west, xshift=1.2cm, yshift=-1cm, text=white,
-          font=\sffamily\bfseries\Large]
-      {InterIA — Cadre Analytique Modulaire T1$′$–T4};
-    \node[anchor=north east, xshift=-1.2cm, yshift=-1.1cm, text=white,
-          font=\sffamily\small]
-      {Riemann Hypothesis Framework · Version FR};
+    \node[anchor=north west, text=white,
+          font=\sffamily\bfseries\Large] at ([xshift=0.8cm,yshift=-0.35cm]current page.north west)
+      {InterIA — \interiaBannerTitle{} T1$^{\prime}$–T4};
+    \node[anchor=north east, text=blue!35!black,
+          font=\sffamily\small] at ([xshift=-0.8cm,yshift=-1.2cm]current page.north east)
+      {Riemann Hypothesis Framework · Version \interiaBannerLanguage};
   \end{tikzpicture}
 }
 
