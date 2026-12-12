@@ -31,4 +31,4 @@ These commands check documentary consistency and source digests. They do not con
 
 [English](README.md) · [Français](README_FR.md) · [Maintenance](governance/README.md)
 
-[Current contact for scientific project proposals](https://www.couretunification.fr/societe-confiance/#ingenierie-scientifique).
+[CONFIANCE support for scientific projects](https://www.couretunification.fr/societe-confiance/#ingenierie-scientifique).

@@ -222,6 +222,9 @@ def readme(data, lang):
              "These commands check documentary consistency and source digests. "
              "They do not constitute mathematical review or an audit of prior art.\n\n")
     text += "[English](README.md) · [Français](README_FR.md) · [Maintenance](governance/README.md)\n"
+    text += ("\n[Appui aux projets scientifiques de CONFIANCE](https://www.couretunification.fr/societe-confiance/#ingenierie-scientifique).\n"
+             if fr else
+             "\n[CONFIANCE support for scientific projects](https://www.couretunification.fr/societe-confiance/#ingenierie-scientifique).\n")
     return text
 
 
@@ -286,6 +289,7 @@ def gallery(data):
                  f'(<a href="{base}/{path}">pinned original</a>)</li>\n')
     text += ("</ul>\n<p><a href=\"https://github.com/" + data["archive"]["repository"]
              + "/blob/main/CURRENT_STATUS.md\">Current status and evidence</a></p>\n"
+             '<p><a href="https://www.couretunification.fr/societe-confiance/#ingenierie-scientifique">CONFIANCE support for scientific projects</a>.</p>\n'
              "</main>\n<footer>Historical archive, MIT licence.</footer>\n</body>\n</html>\n")
     return text
 
