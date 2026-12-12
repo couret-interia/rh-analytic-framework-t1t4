@@ -30,3 +30,5 @@ python3 -m unittest discover -s tests -v
 Ces commandes contrôlent la cohérence documentaire et les empreintes des sources. Elles ne constituent ni une relecture mathématique ni un audit d’antériorité.
 
 [English](README.md) · [Français](README_FR.md) · [Maintenance](governance/README.md)
+
+[Appui aux projets scientifiques de CONFIANCE](https://www.couretunification.fr/societe-confiance/#ingenierie-scientifique).
