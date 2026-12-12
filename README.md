@@ -30,3 +30,5 @@ python3 -m unittest discover -s tests -v
 These commands check documentary consistency and source digests. They do not constitute mathematical review or an audit of prior art.
 
 [English](README.md) · [Français](README_FR.md) · [Maintenance](governance/README.md)
+
+[Current contact for scientific project proposals](https://www.couretunification.fr/societe-confiance/#ingenierie-scientifique).
