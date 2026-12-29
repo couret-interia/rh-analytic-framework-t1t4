@@ -1,6 +1,6 @@
 # Archive historique T1′–T4
 
-> **RETIRÉ COMME PREUVE — 2026-10-13.** L’argument historique T1′–T4 est invalidé comme preuve de l’hypothèse de Riemann. T2 omet des termes diagonaux non nuls de la matrice de Gram ; T3 affirme une normalisation incompatible du paquet d’ondes. [Erratum scientifique](https://github.com/alexcour/couret-finite-verifications/blob/5bfca060ce3a4ed5687bd80d0cccab73767074b3/ERRATUM_RH_T1T4_2026-10-13.md).
+> **RETIRÉ COMME PREUVE — 2026-10-13.** L’argument historique T1′–T4 est invalidé comme preuve de l’hypothèse de Riemann. T2 omet des termes diagonaux non nuls de la matrice de Gram ; T3 affirme une normalisation incompatible du paquet d’ondes. [Erratum scientifique](https://github.com/couret-interia/rh-analytic-framework-t1t4/blob/main/governance/evidence/ERRATUM_RH_T1T4_2026-10-13.md).
 
 ## Statut scientifique actuel
 
@@ -30,5 +30,3 @@ python3 -m unittest discover -s tests -v
 Ces commandes contrôlent la cohérence documentaire et les empreintes des sources. Elles ne constituent ni une relecture mathématique ni un audit d’antériorité.
 
 [English](README.md) · [Français](README_FR.md) · [Maintenance](governance/README.md)
-
-[Appui aux projets scientifiques de CONFIANCE](https://www.couretunification.fr/societe-confiance/#ingenierie-scientifique).

@@ -182,11 +182,17 @@ def archive_url(data):
     return f"https://github.com/{archive['repository']}/tree/{archive['source_commit']}"
 
 
+def public_evidence_url(data, entry):
+    # The pinned original remains in the register for provenance. Public
+    # readers use the locally preserved, digest-checked evidence copy.
+    return f"https://github.com/{data['archive']['repository']}/blob/main/{entry['local_path']}"
+
+
 def notice(data, lang):
     claim = primary(data)
     return (f"**{label(claim, lang)} — {claim['status_date']}.** "
             f"{claim['public_summary'][lang]} "
-            f"[{'Erratum' if lang == 'en' else 'Erratum scientifique'}]({source(data)['source_url']}).")
+            f"[{'Erratum' if lang == 'en' else 'Erratum scientifique'}]({public_evidence_url(data, source(data))}).")
 
 
 def readme(data, lang):
@@ -222,9 +228,6 @@ def readme(data, lang):
              "These commands check documentary consistency and source digests. "
              "They do not constitute mathematical review or an audit of prior art.\n\n")
     text += "[English](README.md) · [Français](README_FR.md) · [Maintenance](governance/README.md)\n"
-    text += ("\n[Appui aux projets scientifiques de CONFIANCE](https://www.couretunification.fr/societe-confiance/#ingenierie-scientifique).\n"
-             if fr else
-             "\n[CONFIANCE support for scientific projects](https://www.couretunification.fr/societe-confiance/#ingenierie-scientifique).\n")
     return text
 
 
@@ -234,7 +237,7 @@ def current_status(data):
     text += "| Claim | Status | Evidence |\n|---|---|---|\n"
     for claim in data["claims"]:
         references = [e for e in data["evidence"] if e["id"] in claim["evidence_ids"]]
-        links = ", ".join(f"[{e['id']}]({e['source_url']})" for e in references)
+        links = ", ".join(f"[{e['id']}]({public_evidence_url(data, e)})" for e in references)
         text += (f"| {claim['id']}: {claim['statement']['en']} | {label(claim, 'en')} | "
                  f"{links} |\n")
     text += ("\n## Scope\n\n" + data["coverage"] + "\n\n"
@@ -258,7 +261,7 @@ def html_notice(data):
     claim = primary(data)
     return (f"<p><strong>{html.escape(label(claim, 'en'))} — {claim['status_date']}.</strong> "
             f"{html.escape(claim['public_summary']['en'])} "
-            f'<a href="{html.escape(source(data)["source_url"], quote=True)}">Scientific erratum</a>.</p>\n'
+            f'<a href="{html.escape(public_evidence_url(data, source(data)), quote=True)}">Scientific erratum</a>.</p>\n'
             f'<p lang="fr"><strong>{html.escape(label(claim, "fr"))}.</strong> '
             f"{html.escape(claim['public_summary']['fr'])}</p>\n")
 
@@ -289,7 +292,6 @@ def gallery(data):
                  f'(<a href="{base}/{path}">pinned original</a>)</li>\n')
     text += ("</ul>\n<p><a href=\"https://github.com/" + data["archive"]["repository"]
              + "/blob/main/CURRENT_STATUS.md\">Current status and evidence</a></p>\n"
-             '<p><a href="https://www.couretunification.fr/societe-confiance/#ingenierie-scientifique">CONFIANCE support for scientific projects</a>.</p>\n'
              "</main>\n<footer>Historical archive, MIT licence.</footer>\n</body>\n</html>\n")
     return text
 

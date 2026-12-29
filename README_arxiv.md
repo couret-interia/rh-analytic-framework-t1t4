@@ -1,6 +1,6 @@
 # T1′–T4 historical archive
 
-> **WITHDRAWN AS PROOF — 2026-10-13.** The historical T1′–T4 argument is invalid as a proof of the Riemann hypothesis. T2 omits nonzero Gram-matrix diagonal terms; T3 asserts an incompatible wave-packet normalization. [Erratum](https://github.com/alexcour/couret-finite-verifications/blob/5bfca060ce3a4ed5687bd80d0cccab73767074b3/ERRATUM_RH_T1T4_2026-10-13.md).
+> **WITHDRAWN AS PROOF — 2026-10-13.** The historical T1′–T4 argument is invalid as a proof of the Riemann hypothesis. T2 omits nonzero Gram-matrix diagonal terms; T3 asserts an incompatible wave-packet normalization. [Erratum](https://github.com/couret-interia/rh-analytic-framework-t1t4/blob/main/governance/evidence/ERRATUM_RH_T1T4_2026-10-13.md).
 
 ## Current scientific status
 
@@ -30,5 +30,3 @@ python3 -m unittest discover -s tests -v
 These commands check documentary consistency and source digests. They do not constitute mathematical review or an audit of prior art.
 
 [English](README.md) · [Français](README_FR.md) · [Maintenance](governance/README.md)
-
-[CONFIANCE support for scientific projects](https://www.couretunification.fr/societe-confiance/#ingenierie-scientifique).
